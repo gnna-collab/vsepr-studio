@@ -1,113 +1,491 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOLECULE | VSEPR Studio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOLECULE. | VSEPR Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#120d1b; --panel:#21182d; --panel2:#2b2037;
+  --pink:#e9a1c9; --purple:#bd9cdb; --text:#f7eff8;
+  --muted:#a99bad; --line:#ffffff18;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:#120d1beF;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+.logo{font-weight:700;letter-spacing:3px}.logo span{color:var(--pink)}
+nav{display:flex;gap:25px;font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--pink)}
+.menu{display:none;background:none;border:0;color:white;font-size:24px}
+.wrap{width:min(1120px,90%);margin:auto}
+.hero{min-height:620px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--pink);font-weight:bold;margin-bottom:20px}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+h1{font-size:clamp(48px,6vw,76px);line-height:1.05;margin:0}
+h1 em,h2 em{color:var(--pink)}
+.lead{color:var(--muted);line-height:1.9;max-width:480px;margin:25px 0}
+.btn{display:inline-block;border:0;border-radius:30px;padding:14px 22px;background:linear-gradient(110deg,var(--pink),var(--purple));color:#24152b;font-weight:700;cursor:pointer}
+.hero-art{height:400px;display:grid;place-items:center;position:relative}
+.core{width:155px;height:155px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#75537c,#261a35);border:1px solid #e9a1c977;box-shadow:0 0 80px #d58db533;font-family:"Playfair Display";font-size:27px}
+.orbit{position:absolute;border:1px solid #e9a1c933;border-radius:50%;width:350px;height:190px;transform:rotate(35deg)}
+.orbit.two{width:420px;height:250px;transform:rotate(-30deg)}
+.atom{position:absolute;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd7eb,#bd6da8);color:#321d34;font-weight:bold;animation:float 4s ease-in-out infinite}
+.atom.a{top:45px;right:75px}.atom.b{bottom:55px;left:60px;background:linear-gradient(135deg,#e2d4ff,#9175c2)}
+.atom.c{top:80px;left:55px;width:30px;height:30px}
+@keyframes float{50%{transform:translateY(-13px)}}
+.section{padding:75px 0}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+h2{font-size:45px;margin:0}
+.section-title p{color:var(--muted);font-size:12px;max-width:260px;line-height:1.7}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;border-top:1px solid var(--line)}
+.intro p{color:#c1b5c7;line-height:1.9;font-size:14px}
+.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.concept,.card,.info,.quiz,.chat{background:linear-gradient(145deg,var(--panel),#191321);border:1px solid var(--line);border-radius:17px;padding:22px}
+.concept h3{font-size:21px;margin:14px 0 7px}
+.concept p,.card p{font-size:12px;color:var(--muted);line-height:1.7}
+.icon{font-size:25px;color:var(--pink)}
+.lab{display:grid;grid-template-columns:1.5fr .8fr;gap:16px}
+.viewer{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse,#38233f,#17111e 70%)}
+.viewer-head,.viewer-foot{padding:15px 18px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--line)}
+.viewer-foot{border-top:1px solid var(--line);border-bottom:0;letter-spacing:0;font-size:12px}
+#canvas{height:390px}
+#canvas canvas{width:100%;height:100%;display:block;touch-action:none}
+.info{padding:23px}
+.info label{font-size:9px;letter-spacing:2px;color:var(--pink)}
+select{width:100%;margin:10px 0 22px;padding:12px;background:#30223a;border:1px solid #674c6d;color:white;border-radius:9px}
+.shape{font-family:"Playfair Display";font-size:27px;color:var(--pink);margin:10px 0}
+.formula{color:var(--purple);font-size:13px;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.row b{color:var(--text);text-align:right}
+.note{background:#ffffff09;padding:13px;border-radius:9px;color:#cbb4d0;font-size:11px;line-height:1.7;margin-top:18px}
+.hint{font-size:10px;color:#81758a;margin-top:12px}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{padding:18px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#c58ab4}
+.symbol{background:radial-gradient(circle,#51344f,#251a30);height:70px;border-radius:10px;display:grid;place-items:center;font-family:"Playfair Display";font-size:25px;color:var(--pink)}
+.card h3{font-size:18px;margin:14px 0 4px}
+.card small{color:var(--pink)}
+.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.toolbar input{padding:11px 14px;border:1px solid var(--line);background:var(--panel);border-radius:25px;color:white}
+.legend{font-size:10px;color:var(--muted);display:flex;gap:13px;flex-wrap:wrap}
+.periodic{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}
+.el{min-width:0;aspect-ratio:1;border:1px solid #ffffff20;border-radius:5px;color:white;background:#30223a;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:1px}
+.el:hover,.el.selected{outline:2px solid var(--pink);z-index:1}
+.el span{font-size:7px;color:#c5b5ca;align-self:flex-start;margin-left:2px}
+.el b{font-size:clamp(8px,1vw,14px)}
+.el small{font-size:6px;overflow:hidden;max-width:100%}
+.el.alkali{background:#48263e}.el.noble{background:#514125}.el.nonmetal{background:#20413d}.el.transition{background:#3a2949}.el.metalloid{background:#294052}
+.detail{display:flex;align-items:center;gap:20px;padding:20px;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.big-symbol{width:70px;height:70px;background:#48263e;border-radius:12px;display:grid;place-items:center;font-size:35px;color:var(--pink);font-family:"Playfair Display"}
+.detail h3{margin:0;font-size:22px}.detail p{font-size:11px;color:var(--muted);margin:6px 0}
+.quiz{max-width:750px;margin:auto;padding:28px}
+.quiz-top{display:flex;justify-content:space-between;color:var(--pink);font-size:10px;letter-spacing:1px}
+.progress{height:4px;background:#ffffff18;margin:14px 0 27px;border-radius:5px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));width:20%;transition:.3s}
+.quiz h3{font-size:25px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{padding:14px;text-align:left;background:#30233a;border:1px solid var(--line);border-radius:10px;color:white;cursor:pointer;font-size:12px}
+.answer.correct{border-color:#75c5a0;background:#20372f}.answer.wrong{border-color:#d77d91;background:#3b222f}
+.answer:disabled{cursor:default}
+#feedback{min-height:25px;color:#cbb4d0;font-size:12px;line-height:1.6}
+#next{margin-top:10px}
+#next:disabled{opacity:.4;cursor:not-allowed}
+.tutor{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.tutor p{color:var(--muted);font-size:13px;line-height:1.8}
+.chat{padding:0;overflow:hidden}
+.chat-head{padding:16px;border-bottom:1px solid var(--line);font-size:13px}
+.messages{height:220px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:11px 13px;border-radius:12px;font-size:11px;line-height:1.7}
+.bot{background:#30233a;align-self:flex-start}.user{background:#633c59;align-self:flex-end}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 12px}
+.quick button{border:1px solid var(--line);border-radius:20px;background:#ffffff08;color:#d7c1dc;padding:7px 10px;font-size:9px;cursor:pointer}
+.chat-form{display:flex;padding:12px;gap:8px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:#21182d;border:1px solid var(--line);border-radius:8px;padding:11px;color:white}
+.chat-form button{width:42px;border:0;border-radius:8px;background:var(--pink);font-size:20px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:25px 5%;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:50px 0}.hero-art{height:300px;order:-1}.intro,.lab,.tutor{grid-template-columns:1fr}.shapes{grid-template-columns:repeat(2,1fr)}.section-title{display:block}.periodic{gap:2px}.el small{display:none}.el span{font-size:5px}}
+@media(max-width:600px){header{height:65px}nav{display:none;position:absolute;top:65px;left:0;right:0;background:#21182d;padding:20px;flex-direction:column}nav.open{display:flex}.menu{display:block}.hero h1{font-size:52px}.concepts{grid-template-columns:1fr}.periodic{gap:1px}.el{border-radius:2px}.el b{font-size:7px}.answers{grid-template-columns:1fr}footer{gap:10px;flex-wrap:wrap}}
+</style>
 </head>
 <body>
-
 <header>
-    <a class="logo" href="#">✳ MOLECULE.</a>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#learn">Learn</a>
-        <a href="#shapes">Shapes</a>
-        <a href="#quiz">Quiz</a>
-    </nav>
+  <a class="logo" href="#home">✳ MOLECULE<span>.</span></a>
+  <button class="menu" id="menu">☰</button>
+  <nav id="nav">
+    <a href="#learn">Learn</a><a href="#lab">3D Lab</a><a href="#periodic">Periodic Table</a><a href="#quiz">Quiz</a><a href="#tutor">Study Buddy</a>
+  </nav>
 </header>
 
-<section class="hero" id="home">
-    <p class="tag">CHEMISTRY MADE BEAUTIFUL</p>
-    <h1>Discover the shape<br>behind the <em>molecule.</em></h1>
-    <p class="description">
-        Explore VSEPR theory, understand molecular geometry,
-        and discover the fascinating world of chemistry.
-    </p>
-    <a class="btn" href="#learn">Start Exploring ↗</a>
-    <div class="decoration">✦</div>
+<main>
+<section class="hero wrap" id="home">
+  <div>
+    <div class="eyebrow">✦ YOUR INTERACTIVE CHEMISTRY SPACE</div>
+    <h1>See the shape.<br><em>Understand</em> the science.</h1>
+    <p class="lead">Explore molecular geometry, rotate 3D structures, and discover how electron pairs shape the world around us.</p>
+    <a class="btn" href="#lab">ENTER THE 3D LAB ↗</a>
+  </div>
+  <div class="hero-art">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <div class="core">VSEPR</div>
+    <div class="atom a">O</div><div class="atom b">N</div><div class="atom c">H</div>
+  </div>
 </section>
 
-<section id="learn">
-    <p class="tag">01 / THE BASICS</p>
-    <h2>What is <em>VSEPR Theory?</em></h2>
-    <p>
-        VSEPR stands for Valence Shell Electron Pair Repulsion.
-        It explains how electron groups around a central atom
-        arrange themselves as far apart as possible.
-    </p>
+<section class="section wrap intro" id="learn">
+  <div><div class="eyebrow">01 / THE BIG IDEA</div><h2>Shape is not<br><em>just decoration.</em></h2></div>
+  <div><p>VSEPR stands for <b>Valence Shell Electron Pair Repulsion</b>. Electron groups around a central atom repel each other, arranging themselves as far apart as possible.</p><p>A single, double, or triple bond counts as <b>one electron group</b>. Lone pairs also count as groups, and they usually repel more strongly than bonding pairs.</p></div>
+</section>
 
-    <div class="cards">
-        <article>
-            <h3>01. Find the central atom</h3>
-            <p>Identify the atom in the center of the molecule.</p>
-        </article>
-        <article>
-            <h3>02. Count electron groups</h3>
-            <p>Count bonding groups and lone pairs.</p>
-        </article>
-        <article>
-            <h3>03. Predict the geometry</h3>
-            <p>Use electron repulsion to predict the molecular shape.</p>
-        </article>
+<section class="section wrap">
+  <div class="concepts">
+    <article class="concept"><div class="icon">↗</div><h3>Count groups</h3><p>Count bonding regions and lone pairs around the central atom.</p></article>
+    <article class="concept"><div class="icon">◎</div><h3>Spread apart</h3><p>Electron groups arrange to minimize repulsion.</p></article>
+    <article class="concept"><div class="icon">◇</div><h3>Name the shape</h3><p>Ignore lone pairs when naming molecular geometry.</p></article>
+  </div>
+</section>
+
+<section class="section wrap" id="lab">
+  <div class="section-title"><div><div class="eyebrow">02 / INTERACTIVE LAB</div><h2>Meet your <em>molecules.</em></h2></div><p>Choose a molecule, then drag to rotate it. Scroll to zoom.</p></div>
+  <div class="lab">
+    <div class="viewer">
+      <div class="viewer-head">● LIVE 3D VIEW <span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+      <div id="canvas"></div>
+      <div class="viewer-foot"><span id="viewName">Methane · CH₄</span><span>✦ Interactive model</span></div>
     </div>
+    <aside class="info">
+      <label>SELECT A MOLECULE</label>
+      <select id="molecule">
+        <option value="CH4">CH₄ · Methane</option><option value="NH3">NH₃ · Ammonia</option><option value="H2O">H₂O · Water</option><option value="CO2">CO₂ · Carbon dioxide</option><option value="BF3">BF₃ · Boron trifluoride</option><option value="PCl5">PCl₅ · Phosphorus pentachloride</option><option value="SF6">SF₆ · Sulfur hexafluoride</option>
+      </select>
+      <div class="shape" id="shape">Tetrahedral</div>
+      <div class="formula" id="formula">AX₄</div>
+      <div class="row"><span>Electron geometry</span><b id="electron">Tetrahedral</b></div>
+      <div class="row"><span>Molecular shape</span><b id="molecular">Tetrahedral</b></div>
+      <div class="row"><span>Bond angle</span><b id="angle">109.5°</b></div>
+      <div class="row"><span>Lone pairs on center</span><b id="lone">0</b></div>
+      <p class="note" id="note">Four bonding groups spread evenly around the central atom.</p>
+    </aside>
+  </div>
+  <p class="hint">Educational illustration: the models show idealized VSEPR positions, not experimentally optimized molecular structures. The 3D viewer requires an internet connection and WebGL.</p>
 </section>
 
-<section id="shapes">
-    <p class="tag">02 / MOLECULAR GEOMETRY</p>
-    <h2>Explore molecular <em>shapes.</em></h2>
-
-    <div class="cards">
-        <article>
-            <h3>Linear</h3>
-            <p>AX₂ — 180°</p>
-            <p>Example: CO₂</p>
-        </article>
-        <article>
-            <h3>Bent</h3>
-            <p>AX₂E₂ — 104.5°</p>
-            <p>Example: H₂O</p>
-        </article>
-        <article>
-            <h3>Trigonal Planar</h3>
-            <p>AX₃ — 120°</p>
-            <p>Example: BF₃</p>
-        </article>
-        <article>
-            <h3>Tetrahedral</h3>
-            <p>AX₄ — 109.5°</p>
-            <p>Example: CH₄</p>
-        </article>
-        <article>
-            <h3>Trigonal Pyramidal</h3>
-            <p>AX₃E — ≈107°</p>
-            <p>Example: NH₃</p>
-        </article>
-        <article>
-            <h3>Octahedral</h3>
-            <p>AX₆ — 90°</p>
-            <p>Example: SF₆</p>
-        </article>
-    </div>
+<section class="section wrap">
+  <div class="section-title"><div><div class="eyebrow">03 / SHAPE LIBRARY</div><h2>The geometry <em>gallery.</em></h2></div></div>
+  <div class="shapes">
+    <article class="card"><div class="symbol">AX₂</div><h3>Linear</h3><p>2 groups · 180°</p><small>CO₂</small></article>
+    <article class="card"><div class="symbol">AX₃</div><h3>Trigonal planar</h3><p>3 groups · 120°</p><small>BF₃</small></article>
+    <article class="card"><div class="symbol">AX₂E</div><h3>Bent</h3><p>3 groups · less than 120°</p><small>SO₂</small></article>
+    <article class="card"><div class="symbol">AX₄</div><h3>Tetrahedral</h3><p>4 groups · 109.5°</p><small>CH₄</small></article>
+    <article class="card"><div class="symbol">AX₃E</div><h3>Trigonal pyramidal</h3><p>4 groups · ~107°</p><small>NH₃</small></article>
+    <article class="card"><div class="symbol">AX₂E₂</div><h3>Bent</h3><p>4 groups · ~104.5°</p><small>H₂O</small></article>
+    <article class="card"><div class="symbol">AX₅</div><h3>Trigonal bipyramidal</h3><p>5 groups · 90°, 120°</p><small>PCl₅</small></article>
+    <article class="card"><div class="symbol">AX₆</div><h3>Octahedral</h3><p>6 groups · 90°</p><small>SF₆</small></article>
+  </div>
 </section>
 
-<section id="quiz">
-    <p class="tag">03 / TEST YOUR KNOWLEDGE</p>
-    <h2>Let's take a <em>quiz!</em></h2>
-    <div class="quiz-box">
-        <h3 id="question">What is the shape of CH₄?</h3>
-        <div id="answers"></div>
-        <p id="feedback"></p>
-        <button class="btn" id="next">Next Question →</button>
-    </div>
+<section class="section wrap" id="periodic">
+  <div class="section-title"><div><div class="eyebrow">04 / ELEMENT EXPLORER</div><h2>The periodic <em>universe.</em></h2></div><p>Explore all 118 elements. Click one to discover its basic information.</p></div>
+  <div class="toolbar">
+    <div class="legend">● Alkali metals　● Transition metals　● Nonmetals　● Noble gases　● Other</div>
+    <input id="search" placeholder="Search an element…">
+  </div>
+  <div class="periodic" id="periodic"></div>
+  <div class="detail">
+    <div class="big-symbol" id="bigSymbol">H</div>
+    <div><div class="eyebrow" style="margin:0">ELEMENT SPOTLIGHT</div><h3 id="elName">Hydrogen</h3><p id="elMeta">Atomic number 1 · Atomic mass 1.008</p><p id="elDesc">The lightest element.</p></div>
+  </div>
 </section>
 
-<footer>
-    ✳ MOLECULE. | Made with love for chemistry.
-</footer>
+<section class="section wrap" id="quiz">
+  <div class="section-title"><div><div class="eyebrow">05 / TEST YOURSELF</div><h2>Little quiz, <em>big brain.</em></h2></div></div>
+  <div class="quiz">
+    <div class="quiz-top"><span id="qCount">QUESTION 1 / 5</span><span id="score">SCORE 0</span></div>
+    <div class="progress"><div id="progress"></div></div>
+    <h3 id="question">What is the molecular shape of CH₄?</h3>
+    <div class="answers" id="answers"></div>
+    <p id="feedback"></p>
+    <button class="btn" id="next" disabled>Next question →</button>
+  </div>
+</section>
 
-<script src="script.js"></script>
+<section class="section wrap tutor" id="tutor">
+  <div><div class="eyebrow">06 / STUDY BUDDY</div><h2>Questions? Let's<br><em>untangle them.</em></h2><p>Ask about AXE notation, lone pairs, molecular shapes, or bond angles. This is a built-in chemistry helper, not a live AI service.</p></div>
+  <div class="chat">
+    <div class="chat-head">✳ &nbsp; Molecule Study Buddy</div>
+    <div class="messages" id="messages"><div class="msg bot">Hi! Ask me something like “Why is water bent?” or “What does AX₃E mean?”</div></div>
+    <div class="quick"><button data-q="Why is water bent?">Why is water bent?</button><button data-q="What is AXE notation?">AXE notation</button><button data-q="How do lone pairs affect angles?">Lone pairs</button></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask a chemistry question…"><button>↑</button></form>
+  </div>
+</section>
+</main>
+<footer><span class="logo">✳ MOLECULE<span>.</span></span><span>Made for curious minds · VSEPR Studio</span><a href="#home">Back to top ↑</a></footer>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+
+const $=id=>document.getElementById(id);
+const molecules={
+CH4:{name:"Methane",formula:"CH₄",shape:"Tetrahedral",electron:"Tetrahedral",angle:"109.5°",lone:0,axe:"AX₄",note:"Four bonding groups spread evenly around the central carbon atom.",atoms:[["C",0,0,0],["H",1,1,1],["H",-1,-1,1],["H",-1,1,-1],["H",1,-1,-1]]},
+NH3:{name:"Ammonia",formula:"NH₃",shape:"Trigonal pyramidal",electron:"Tetrahedral",angle:"~107°",lone:1,axe:"AX₃E",note:"Three N–H bonds and one lone pair give a trigonal pyramidal molecular shape.",atoms:[["N",0,.2,0],["H",1,-.4,0],["H",-.5,-.4,.87],["H",-.5,-.4,-.87]]},
+H2O:{name:"Water",formula:"H₂O",shape:"Bent",electron:"Tetrahedral",angle:"~104.5°",lone:2,axe:"AX₂E₂",note:"Two lone pairs push the bonding pairs closer together, reducing the H–O–H angle.",atoms:[["O",0,0,0],["H",.76,.58,0],["H",-.76,.58,0]]},
+CO2:{name:"Carbon dioxide",formula:"CO₂",shape:"Linear",electron:"Linear",angle:"180°",lone:0,axe:"AX₂",note:"Two electron groups point in opposite directions, making a straight line.",atoms:[["C",0,0,0],["O",1.45,0,0],["O",-1.45,0,0]]},
+BF3:{name:"Boron trifluoride",formula:"BF₃",shape:"Trigonal planar",electron:"Trigonal planar",angle:"120°",lone:0,axe:"AX₃",note:"Three bonding groups lie in one plane, separated by 120°.",atoms:[["B",0,0,0],["F",1.25,0,0],["F",-.625,1.083,0],["F",-.625,-1.083,0]]},
+PCl5:{name:"Phosphorus pentachloride",formula:"PCl₅",shape:"Trigonal bipyramidal",electron:"Trigonal bipyramidal",angle:"90° and 120°",lone:0,axe:"AX₅",note:"Three equatorial groups form 120° angles; two axial groups sit above and below the plane.",atoms:[["P",0,0,0],["Cl",1.25,0,0],["Cl",-.625,1.083,0],["Cl",-.625,-1.083,0],["Cl",0,0,1.45],["Cl",0,0,-1.45]]},
+SF6:{name:"Sulfur hexafluoride",formula:"SF₆",shape:"Octahedral",electron:"Octahedral",angle:"90°",lone:0,axe:"AX₆",note:"Six bonding groups occupy the six directions of an octahedron.",atoms:[["S",0,0,0],["F",1.25,0,0],["F",-1.25,0,0],["F",0,1.25,0],["F",0,-1.25,0],["F",0,0,1.25],["F",0,0,-1.25]]}
+};
+let scene,camera,renderer,controls,group;
+const host=$("canvas");
+const atomColors={C:0x85889a,H:0xece8f0,O:0xe98eae,N:0x8d9fe3,F:0x8ec9b4,S:0xe2c17a,B:0xd99bca,P:0xc49be0,Cl:0x8ec9a2};
+function start3D(){
+ try{
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(42,host.clientWidth/390,.1,100);
+ camera.position.set(3.5,2.7,5.2);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(host.clientWidth,390);
+ host.innerHTML="";host.appendChild(renderer.domElement);
+ scene.add(new THREE.AmbientLight(0xffffff,1.5));
+ const light=new THREE.DirectionalLight(0xffffff,2.2);light.position.set(3,4,5);scene.add(light);
+ const pinkLight=new THREE.PointLight(0xd88ac2,18,12);pinkLight.position.set(-3,-2,2);scene.add(pinkLight);
+ controls=new OrbitControls(camera,renderer.domElement);
+ controls.enableDamping=true;controls.dampingFactor=.06;
+ draw3D("CH4");
+ function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}
+ animate();
+ new ResizeObserver(()=>{camera.aspect=host.clientWidth/390;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,390)}).observe(host);
+ }catch(err){host.innerHTML='<p style="padding:30px;color:#e9a1c9">The 3D viewer could not load. Check your internet connection and try Chrome.</p>';console.error(err)}
+}
+function ball(r,color,pos){const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),new THREE.MeshPhysicalMaterial({color,roughness:.3,clearcoat:.6}));m.position.copy(pos);return m}
+function stick(a,b){const d=new THREE.Vector3().subVectors(b,a);const m=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,d.length(),16),new THREE.MeshStandardMaterial({color:0xb7a9c4}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m}
+function draw3D(key){
+ if(!scene)return;
+ if(group)scene.remove(group);
+ group=new THREE.Group();
+ const d=molecules[key],positions=d.atoms.map(a=>new THREE.Vector3(a[1],a[2],a[3]));
+ for(let i=1;i<positions.length;i++)group.add(stick(positions[0],positions[i]));
+ d.atoms.forEach((a,i)=>group.add(ball(i===0?.42:(a[0]==="H"?.24:.33),atomColors[a[0]]||0xc7a4db,positions[i])));
+ if(key==="NH3"||key==="H2O"){
+  for(let i=0;i<d.lone;i++){
+   const angle=i*2*Math.PI/d.lone;
+   const p=new THREE.Vector3(Math.cos(angle)*.65,.9,Math.sin(angle)*.65);
+   group.add(ball(.12,0xe8c879,p));
+  }
+ }
+ scene.add(group);
+ camera.position.set(3.5,2.7,5.2);controls.target.set(0,0,0);controls.update();
+ $("viewName").textContent=d.name+" · "+d.formula;
+ $("shape").textContent=d.shape;$("formula").textContent=d.axe;
+ $("electron").textContent=d.electron;$("molecular").textContent=d.shape;
+ $("angle").textContent=d.angle;$("lone").textContent=d.lone;$("note").textContent=d.note;
+}
+$("molecule").addEventListener("change",e=>draw3D(e.target.value));
+start3D();
+
+/* Periodic table: all 118 elements */
+const raw=`H|Hydrogen|1.008|nonmetal
+He|Helium|4.0026|noble
+Li|Lithium|6.94|alkali
+Be|Beryllium|9.0122|other
+B|Boron|10.81|metalloid
+C|Carbon|12.011|nonmetal
+N|Nitrogen|14.007|nonmetal
+O|Oxygen|15.999|nonmetal
+F|Fluorine|18.998|nonmetal
+Ne|Neon|20.180|noble
+Na|Sodium|22.990|alkali
+Mg|Magnesium|24.305|other
+Al|Aluminium|26.982|other
+Si|Silicon|28.085|metalloid
+P|Phosphorus|30.974|nonmetal
+S|Sulfur|32.06|nonmetal
+Cl|Chlorine|35.45|nonmetal
+Ar|Argon|39.948|noble
+K|Potassium|39.098|alkali
+Ca|Calcium|40.078|other
+Sc|Scandium|44.956|transition
+Ti|Titanium|47.867|transition
+V|Vanadium|50.942|transition
+Cr|Chromium|51.996|transition
+Mn|Manganese|54.938|transition
+Fe|Iron|55.845|transition
+Co|Cobalt|58.933|transition
+Ni|Nickel|58.693|transition
+Cu|Copper|63.546|transition
+Zn|Zinc|65.38|transition
+Ga|Gallium|69.723|other
+Ge|Germanium|72.630|metalloid
+As|Arsenic|74.922|metalloid
+Se|Selenium|78.971|nonmetal
+Br|Bromine|79.904|nonmetal
+Kr|Krypton|83.798|noble
+Rb|Rubidium|85.468|alkali
+Sr|Strontium|87.62|other
+Y|Yttrium|88.906|transition
+Zr|Zirconium|91.224|transition
+Nb|Niobium|92.906|transition
+Mo|Molybdenum|95.95|transition
+Tc|Technetium|98|transition
+Ru|Ruthenium|101.07|transition
+Rh|Rhodium|102.91|transition
+Pd|Palladium|106.42|transition
+Ag|Silver|107.87|transition
+Cd|Cadmium|112.41|transition
+In|Indium|114.82|other
+Sn|Tin|118.71|other
+Sb|Antimony|121.76|metalloid
+Te|Tellurium|127.60|metalloid
+I|Iodine|126.90|nonmetal
+Xe|Xenon|131.29|noble
+Cs|Caesium|132.91|alkali
+Ba|Barium|137.33|other
+La|Lanthanum|138.91|other
+Ce|Cerium|140.12|other
+Pr|Praseodymium|140.91|other
+Nd|Neodymium|144.24|other
+Pm|Promethium|145|other
+Sm|Samarium|150.36|other
+Eu|Europium|151.96|other
+Gd|Gadolinium|157.25|other
+Tb|Terbium|158.93|other
+Dy|Dysprosium|162.50|other
+Ho|Holmium|164.93|other
+Er|Erbium|167.26|other
+Tm|Thulium|168.93|other
+Yb|Ytterbium|173.05|other
+Lu|Lutetium|174.97|other
+Hf|Hafnium|178.49|transition
+Ta|Tantalum|180.95|transition
+W|Tungsten|183.84|transition
+Re|Rhenium|186.21|transition
+Os|Osmium|190.23|transition
+Ir|Iridium|192.22|transition
+Pt|Platinum|195.08|transition
+Au|Gold|196.97|transition
+Hg|Mercury|200.59|transition
+Tl|Thallium|204.38|other
+Pb|Lead|207.2|other
+Bi|Bismuth|208.98|other
+Po|Polonium|209|metalloid
+At|Astatine|210|metalloid
+Rn|Radon|222|noble
+Fr|Francium|223|alkali
+Ra|Radium|226|other
+Ac|Actinium|227|other
+Th|Thorium|232.04|other
+Pa|Protactinium|231.04|other
+U|Uranium|238.03|other
+Np|Neptunium|237|other
+Pu|Plutonium|244|other
+Am|Americium|243|other
+Cm|Curium|247|other
+Bk|Berkelium|247|other
+Cf|Californium|251|other
+Es|Einsteinium|252|other
+Fm|Fermium|257|other
+Md|Mendelevium|258|other
+No|Nobelium|259|other
+Lr|Lawrencium|266|other
+Rf|Rutherfordium|267|transition
+Db|Dubnium|268|transition
+Sg|Seaborgium|269|transition
+Bh|Bohrium|270|transition
+Hs|Hassium|277|transition
+Mt|Meitnerium|278|transition
+Ds|Darmstadtium|281|transition
+Rg|Roentgenium|282|transition
+Cn|Copernicium|285|transition
+Nh|Nihonium|286|other
+Fl|Flerovium|289|other
+Mc|Moscovium|290|other
+Lv|Livermorium|293|other
+Ts|Tennessine|294|other
+Og|Oganesson|294|noble`;
+const elements=raw.split("\n").map((line,i)=>{const [symbol,name,mass,type]=line.split("|");return{symbol,name,mass,type,num:i+1}});
+const table=$("periodic");
+function showElement(e){
+ $("bigSymbol").textContent=e.symbol;$("elName").textContent=e.name;
+ $("elMeta").textContent=`Atomic number ${e.num} · Atomic mass ${e.mass}`;
+ const descriptions={H:"The lightest element and the most abundant element in the universe.",C:"The backbone of organic chemistry and a key element in living things.",O:"Essential for respiration and found in water and many oxides.",N:"A major component of Earth's atmosphere.",Fe:"A transition metal used in steel and found in hemoglobin.",Na:"A reactive alkali metal; sodium ions help nerve signaling.",Cl:"A halogen used in disinfectants and present in table salt."};
+ $("elDesc").textContent=descriptions[e.symbol]||`${e.name} is classified as ${e.type}. Explore its position in the periodic table.`;
+ document.querySelectorAll(".el").forEach(b=>b.classList.toggle("selected",Number(b.dataset.num)===e.num));
+}
+function renderTable(search=""){
+ table.innerHTML="";
+ elements.forEach(e=>{
+  const match=!search||e.name.toLowerCase().includes(search)||e.symbol.toLowerCase().includes(search);
+  const b=document.createElement("button");b.className=`el ${e.type}`;
+  b.dataset.num=e.num;b.style.opacity=match?"1":".12";
+  b.innerHTML=`<span>${e.num}</span><b>${e.symbol}</b><small>${e.name}</small>`;
+  b.title=`${e.name} (${e.symbol})`;b.addEventListener("click",()=>showElement(e));
+  table.appendChild(b);
+ });
+ if(!search)showElement(elements[0]);
+}
+renderTable();
+$("search").addEventListener("input",e=>renderTable(e.target.value.trim().toLowerCase()));
+
+/* Quiz */
+const questions=[
+ {q:"What is the molecular shape of CH₄?",a:["Linear","Tetrahedral","Bent","Trigonal planar"],c:1,why:"Carbon has four bonding groups and no lone pairs, so CH₄ is tetrahedral."},
+ {q:"How many electron groups surround oxygen in H₂O?",a:["2","3","4","6"],c:2,why:"Water has two O–H bonds and two lone pairs: four electron groups."},
+ {q:"What is the molecular shape of NH₃?",a:["Trigonal planar","Tetrahedral","Trigonal pyramidal","Linear"],c:2,why:"NH₃ has three bonding groups and one lone pair. Its molecular shape is trigonal pyramidal."},
+ {q:"A double bond counts as how many electron groups?",a:["One","Two","Three","Zero"],c:0,why:"A double bond counts as one electron group because it occupies one region around the central atom."},
+ {q:"Why is the H–O–H angle smaller than 109.5°?",a:["Oxygen is heavier","Lone pairs repel more strongly","Water is linear","Hydrogen is larger"],c:1,why:"Lone pairs repel more strongly than bonding pairs, reducing the bond angle to about 104.5°."}
+];
+let qi=0,score=0,answered=false;
+function showQuestion(){
+ const q=questions[qi];answered=false;
+ $("qCount").textContent=`QUESTION ${qi+1} / ${questions.length}`;$("score").textContent=`SCORE ${score}`;
+ $("progress").style.width=`${(qi+1)/questions.length*100}%`;
+ $("question").textContent=q.q;$("feedback").textContent="";$("next").disabled=true;
+ $("next").textContent=qi===questions.length-1?"See my result →":"Next question →";
+ $("answers").innerHTML="";
+ q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.addEventListener("click",()=>choose(i));$("answers").appendChild(b)});
+}
+function choose(i){
+ if(answered)return;answered=true;const q=questions[qi];
+ document.querySelectorAll(".answer").forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ if(i===q.c)score++;
+ $("score").textContent=`SCORE ${score}`;
+ $("feedback").textContent=(i===q.c?"Correct! ":"Not quite. ")+q.why;$("next").disabled=false;
+}
+$("next").addEventListener("click",()=>{
+ if(!answered)return;
+ if(qi<questions.length-1){qi++;showQuestion()}
+ else{
+  $("question").textContent=`You scored ${score} out of ${questions.length}!`;
+  $("answers").innerHTML="";$("feedback").textContent=score>=4?"Excellent work! Your VSEPR thinking is taking shape.":"Good practice! Review the shape gallery and try again.";
+  $("next").textContent="Try again ↻";$("next").disabled=false;
+  $("next").onclick=()=>{qi=0;score=0;$("next").onclick=null;showQuestion()};
+ }
+});
+showQuestion();
+
+/* Built-in chemistry study helper */
+function reply(text){
+ const q=text.toLowerCase();
+ if(q.includes("water")||q.includes("h2o"))return "Water (H₂O) has four electron groups around oxygen: two O–H bonds and two lone pairs. Its electron geometry is tetrahedral, but its molecular shape is bent. Lone pairs compress the bond angle to about 104.5°.";
+ if(q.includes("nh3")||q.includes("ammonia"))return "NH₃ has three bonding pairs and one lone pair around nitrogen. It is AX₃E: tetrahedral electron geometry and trigonal pyramidal molecular shape, with an angle near 107°.";
+ if(q.includes("axe")||q.includes("notation"))return "AXE notation: A = central atom, X = atoms bonded to it, E = lone pairs on the central atom. For example, AX₂E₂ describes water.";
+ if(q.includes("lone")||q.includes("repel")||q.includes("angle"))return "Lone pairs generally repel more strongly than bonding pairs. They push bonding pairs closer together and reduce bond angles. Repulsion trend: LP–LP > LP–BP > BP–BP.";
+ if(q.includes("double")||q.includes("triple")||q.includes("bond"))return "A single, double, or triple bond counts as one electron group in VSEPR because each bond connects in one direction from the central atom.";
+ if(q.includes("linear"))return "Linear geometry has two electron groups arranged 180° apart. CO₂ is a classic AX₂ example.";
+ if(q.includes("tetra"))return "Tetrahedral electron geometry has four electron groups arranged toward the corners of a tetrahedron, with ideal angles of 109.5°. CH₄ is AX₄.";
+ if(q.includes("trigonal planar"))return "Trigonal planar means three electron groups in one plane, 120° apart. BF₃ is a classic AX₃ example.";
+ return "Try asking about H₂O, NH₃, CH₄, AXE notation, lone pairs, bond angles, or VSEPR. I can explain the common patterns.";
+}
+function addMessage(text,who){const div=document.createElement("div");div.className="msg "+who;div.textContent=text;$("messages").appendChild(div);$("messages").scrollTop=$("messages").scrollHeight}
+function send(text){if(!text.trim())return;addMessage(text,"user");addMessage(reply(text),"bot");$("chatInput").value=""}
+$("chatForm").addEventListener("submit",e=>{e.preventDefault();send($("chatInput").value)});
+document.querySelectorAll(".quick button").forEach(b=>b.addEventListener("click",()=>send(b.dataset.q)));
+$("menu").addEventListener("click",()=>$("nav").classList.toggle("open"));
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>$("nav").classList.remove("open")));
+</script>
 </body>
 </html>
